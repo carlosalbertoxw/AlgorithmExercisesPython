@@ -11,7 +11,8 @@ Los ejercicios están agrupados por categoría (siguiendo los temas de [NeetCode
 ```
 .
 ├── .github/
-│   ├── workflows/tests.yml        # CI: ruff + pytest en cada push/PR
+│   ├── workflows/tests.yml        # CI: ruff + pytest en cada PR y push a main
+│   ├── workflows/dependabot-auto-merge.yml  # Fusiona los parches y menores de Dependabot si el CI pasa
 │   └── dependabot.yml             # Actualizaciones automáticas de dependencias
 ├── exercises/                     # Paquete Python con todos los ejercicios
 │   ├── arrays_hashing/            # Categoría
@@ -22,8 +23,12 @@ Los ejercicios están agrupados por categoría (siguiendo los temas de [NeetCode
 │   │   └── valid_parentheses/
 │   │       ├── valid_parentheses.py
 │   │       └── test_valid_parentheses.py
+│   ├── trees/
+│   │   └── sum_of_left_leaves/
+│   │       ├── sum_of_left_leaves.py
+│   │       └── test_sum_of_left_leaves.py
 │   └── common/                    # Código compartido entre ejercicios
-│       └── structures.py          # ListNode, TreeNode
+│       └── structures.py          # TreeNode
 ├── pyproject.toml                 # Dependencias de desarrollo y configuración de pytest/ruff
 └── README.md
 ```
@@ -43,6 +48,12 @@ Cada carpeta dentro de `exercises/` lleva un `__init__.py` (omitidos en el árbo
 | Ejercicio | Problema | Técnica | Complejidad |
 |---|---|---|---|
 | [valid_parentheses](exercises/stacks/valid_parentheses/valid_parentheses.py) | [Valid Parentheses (LeetCode #20)](https://leetcode.com/problems/valid-parentheses/) | Pila (stack) | O(n) tiempo, O(n) espacio |
+
+### Árboles
+
+| Ejercicio | Problema | Técnica | Complejidad |
+|---|---|---|---|
+| [sum_of_left_leaves](exercises/trees/sum_of_left_leaves/sum_of_left_leaves.py) | [Sum of Left Leaves (LeetCode #404)](https://leetcode.com/problems/sum-of-left-leaves/) | Recursión sobre árbol binario | O(n) tiempo, O(h) espacio |
 
 ## Correr las pruebas
 
@@ -94,13 +105,15 @@ ruff format .       # formato
        assert is_palindrome(s)
    ```
 
-   Si el ejercicio usa listas enlazadas o árboles, importa las estructuras compartidas en lugar de redefinirlas (ambas tienen `from_list` para construirlas en los tests):
+   Si el ejercicio usa árboles, importa la estructura compartida en lugar de redefinirla (tiene `from_list` para construirla en los tests):
 
    ```python
-   from exercises.common.structures import ListNode, TreeNode
+   from exercises.common.structures import TreeNode
    ```
 
-5. Corre `pytest` y `ruff check .` desde la raíz para verificar, y agrega el ejercicio a la tabla de su categoría en este README (crea la sección si es una categoría nueva). El CI de GitHub Actions correrá lint y pruebas automáticamente en cada push.
+   Si necesitas otra estructura reutilizable, como una lista enlazada, agrégala en ese mismo archivo.
+
+5. Corre `pytest`, `ruff check .` y `ruff format .` desde la raíz, y agrega el ejercicio a la tabla de su categoría en este README (crea la sección si es una categoría nueva). El CI de GitHub Actions correrá lint y pruebas automáticamente en cada PR y en cada push a `main`.
 
 ## Licencia
 
