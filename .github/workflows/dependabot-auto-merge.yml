@@ -2,7 +2,7 @@ name: Dependabot auto-merge
 
 # Solo activa el auto-merge: GitHub fusiona el PR cuando pasan los checks
 # obligatorios de main (el CI). No descarga ni ejecuta el código del PR.
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: write
