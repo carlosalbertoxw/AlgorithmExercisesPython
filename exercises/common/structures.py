@@ -1,43 +1,11 @@
 """Estructuras de datos compartidas entre ejercicios.
 
-Definiciones estándar de LeetCode para listas enlazadas y árboles
-binarios, con helpers para construirlas desde listas de Python
-(útil en los tests).
+Definición estándar de LeetCode para árboles binarios, con un helper
+para construirlos desde listas de Python (útil en los tests).
 """
 
 from collections import deque
 from typing import Self
-
-
-class ListNode:
-    """Nodo de una lista enlazada simple."""
-
-    def __init__(self, val: int = 0, next: Self | None = None):
-        self.val = val
-        self.next = next
-
-    @classmethod
-    def from_list(cls, values: list[int]) -> Self | None:
-        """Construye una lista enlazada a partir de una lista de Python.
-
-        >>> ListNode.from_list([1, 2, 3]).to_list()
-        [1, 2, 3]
-        >>> ListNode.from_list([]) is None
-        True
-        """
-        head = None
-        for val in reversed(values):
-            head = cls(val, head)
-        return head
-
-    def to_list(self) -> list[int]:
-        """Convierte la lista enlazada en una lista de Python."""
-        values = []
-        node: ListNode | None = self
-        while node:
-            values.append(node.val)
-            node = node.next
-        return values
 
 
 class TreeNode:

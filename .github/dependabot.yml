@@ -4,8 +4,16 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Un solo PR para parches y menores; las versiones mayores llegan por separado.
+    groups:
+      menores-y-parches:
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      acciones:
+        patterns: ["*"]

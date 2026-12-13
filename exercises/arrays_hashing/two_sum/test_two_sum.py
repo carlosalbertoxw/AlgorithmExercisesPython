@@ -10,6 +10,7 @@ from exercises.arrays_hashing.two_sum.two_sum import two_sum
         ([-3, 4, 3, 90], 0, [0, 2]),  # números negativos
         ([3, 2, 4], 6, [1, 2]),  # no usa el mismo elemento dos veces (3 + 3)
         ([3, 3], 6, [0, 1]),  # valores repetidos
+        ([1, 1, 5], 6, [0, 2]),  # conserva el primer índice de un valor repetido
         ([1, 2, 3], 7, []),  # sin solución
     ],
 )
