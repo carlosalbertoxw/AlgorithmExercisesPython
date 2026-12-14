@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     # Un solo PR para parches y menores; las versiones mayores llegan por separado.
     groups:
       menores-y-parches:
@@ -13,7 +13,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     groups:
       acciones:
         patterns: ["*"]
